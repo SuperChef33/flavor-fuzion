@@ -46,16 +46,16 @@ const testimonials = [
 ];
 
 const COOKIE_TIERS = [
-  { pack: 6,  price: 5.75,  link: "https://buy.stripe.com/9B6cN4cBX8Iuc9K2GMasg04?prefilled_promo_code=FALLCOOKIE" },
-  { pack: 12, price: 11.25, link: "https://buy.stripe.com/aFa14m9pL4se4HigxCasg05?prefilled_promo_code=FALLCOOKIE" },
-  { pack: 18, price: 17.00, link: "https://buy.stripe.com/6oUbJ059v0bYflWdlqasg06?prefilled_promo_code=FALLCOOKIE" },
-  { pack: 24, price: 23.00, link: "https://buy.stripe.com/4gMfZgatP2k6a1Cepuasg07?prefilled_promo_code=FALLCOOKIE" },
-  { pack: 30, price: 28.00, link: "https://buy.stripe.com/dRm14matP7Eq6Pq1CIasg08?prefilled_promo_code=FALLCOOKIE" },
-  { pack: 36, price: 33.00, link: "https://buy.stripe.com/cNi9AS6dz6AmddO3KQasg09?prefilled_promo_code=FALLCOOKIE" },
-  { pack: 42, price: 37.50, link: "https://buy.stripe.com/00wfZgdG11g21v6gxCasg0a?prefilled_promo_code=FALLCOOKIE" },
-  { pack: 48, price: 42.00, link: "https://buy.stripe.com/6oU14m7hD9My2za5SYasg0b?prefilled_promo_code=FALLCOOKIE" },
-  { pack: 54, price: 46.50, link: "https://buy.stripe.com/6oU00iatP6Am0r26X2asg0c?prefilled_promo_code=FALLCOOKIE" },
-  { pack: 60, price: 54.50, link: "https://buy.stripe.com/9B68wO6dzgaWb5Gbdiasg0d?prefilled_promo_code=FALLCOOKIE" },
+  { pack: 6,  price: 5.75,  link: "https://buy.stripe.com/9B6cN4cBX8Iuc9K2GMasg04" },
+  { pack: 12, price: 11.25, link: "https://buy.stripe.com/aFa14m9pL4se4HigxCasg05" },
+  { pack: 18, price: 17.00, link: "https://buy.stripe.com/6oUbJ059v0bYflWdlqasg06" },
+  { pack: 24, price: 23.00, link: "https://buy.stripe.com/4gMfZgatP2k6a1Cepuasg07" },
+  { pack: 30, price: 28.00, link: "https://buy.stripe.com/dRm14matP7Eq6Pq1CIasg08" },
+  { pack: 36, price: 33.00, link: "https://buy.stripe.com/cNi9AS6dz6AmddO3KQasg09" },
+  { pack: 42, price: 37.50, link: "https://buy.stripe.com/00wfZgdG11g21v6gxCasg0a" },
+  { pack: 48, price: 42.00, link: "https://buy.stripe.com/6oU14m7hD9My2za5SYasg0b" },
+  { pack: 54, price: 46.50, link: "https://buy.stripe.com/6oU00iatP6Am0r26X2asg0c" },
+  { pack: 60, price: 54.50, link: "https://buy.stripe.com/9B68wO6dzgaWb5Gbdiasg0d" },
 ];
 
 function CookiesPage({ onAddToCart }) {
@@ -68,7 +68,6 @@ function CookiesPage({ onAddToCart }) {
   }, 0);
 
   const cartCount = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
-  const qualifiesForPromo = cartTotal >= 20;
 
   const SHIPPING_RATES = {
     6: 3.50, 12: 5.00, 18: 6.50, 24: 6.50,
@@ -161,13 +160,6 @@ function CookiesPage({ onAddToCart }) {
         </div>
       </div>
 
-      {/* Promo Banner */}
-      <div style={{ background: "linear-gradient(135deg, #C9A227 0%, #E8C547 100%)", padding: "16px 80px", textAlign: "center" }}>
-        <p className="jost" style={{ fontSize: "14px", fontWeight: 700, color: "#1A1208", margin: 0 }}>
-          🍪 Mix & Match any packages! <strong>Order over $20 and get 20% OFF</strong> with code <span style={{ background: "#1A1208", color: "#F5E4A0", padding: "2px 10px", borderRadius: "100px" }}>FALLCOOKIE</span> — automatically applied at checkout!
-        </p>
-      </div>
-
       {/* Order Section */}
       <div style={{ padding: "60px 80px", background: "#FEFAF0" }}>
         <div style={{ maxWidth: "900px", margin: "0 auto" }}>
@@ -212,8 +204,8 @@ function CookiesPage({ onAddToCart }) {
               })}
               <div style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: "1px solid #EEE8DF" }}>
                 <span className="jost" style={{ fontSize: "14px", color: "#6B5E4E" }}>Shipping</span>
-                <span className="jost" style={{ fontSize: "14px", fontWeight: 600, color: qualifiesForPromo ? "#3A6B3A" : "#1A1208" }}>
-                  {qualifiesForPromo ? `$${shippingCost.toFixed(2)}` : `$${shippingCost.toFixed(2)}`}
+                <span className="jost" style={{ fontSize: "14px", fontWeight: 600, color: "#1A1208" }}>
+                  ${shippingCost.toFixed(2)}
                 </span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "16px" }}>
@@ -221,17 +213,7 @@ function CookiesPage({ onAddToCart }) {
                   <div className="playfair" style={{ fontSize: "24px", fontWeight: 700, color: "#1A1208" }}>
                     Total: ${(cartTotal + shippingCost).toFixed(2)}
                   </div>
-                  {qualifiesForPromo ? (
-                    <div className="jost" style={{ fontSize: "13px", color: "#3A6B3A", fontWeight: 600, marginTop: "4px" }}>✅ 20% off (FALLCOOKIE) will be applied at checkout!</div>
-                  ) : (
-                    <div className="jost" style={{ fontSize: "13px", color: "#B5A48C", marginTop: "4px" }}>Add ${(20 - cartTotal).toFixed(2)} more to unlock 20% off + free shipping!</div>
-                  )}
                 </div>
-                {qualifiesForPromo && (
-                  <div style={{ background: "linear-gradient(135deg, #C9A227, #E8C547)", borderRadius: "100px", padding: "6px 16px" }}>
-                    <span className="jost" style={{ fontSize: "12px", fontWeight: 700, color: "#1A1208" }}>20% OFF 🎉</span>
-                  </div>
-                )}
               </div>
             </div>
           )}
@@ -713,16 +695,7 @@ export default function FlavorFuzionWebsite() {
   const [activePage, setActivePage]         = useState("Home");
   const [showPrivacy, setShowPrivacy]       = useState(false);
   const [showTerms, setShowTerms]           = useState(false);
-  const [showPromoPopup, setShowPromoPopup] = useState(true);
   const [showPromoBanner, setShowPromoBanner] = useState(true);
-  const [activeBanner, setActiveBanner] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveBanner(prev => (prev + 1) % 2);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [installPrompt, setInstallPrompt] = useState(null);
@@ -750,7 +723,6 @@ export default function FlavorFuzionWebsite() {
   useEffect(() => {
     const result = new URLSearchParams(window.location.search).get("thanksgiving");
     if (!result) return;
-    setShowPromoPopup(false);
     if (result === "success") setShowTgSuccess(true);
     if (result === "cancelled") setActivePage(TG_PAGE);
     window.history.replaceState({}, "", window.location.pathname);
@@ -1101,51 +1073,10 @@ export default function FlavorFuzionWebsite() {
       {/* ── Promo Banner ── */}
       {showPromoBanner && (
         <div style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 101, background: "linear-gradient(135deg, #C9A227 0%, #E8C547 100%)", padding: "10px 20px", display: "flex", alignItems: "center", justifyContent: "center", gap: "12px", transition: "all 0.5s ease" }}>
-          {activeBanner === 0 ? (
-            <p style={{ fontFamily: "'Jost', sans-serif", fontSize: "13px", fontWeight: 600, color: "#1A1208", margin: 0, textAlign: "center" }}>
-              🍪 Mix & Match cookie packages! Use code <span style={{ background: "#1A1208", color: "#F5E4A0", padding: "2px 10px", borderRadius: "100px", letterSpacing: "0.08em" }}>FALLCOOKIE</span> for <strong>20% OFF</strong> orders over $20 ✨
-            </p>
-          ) : (
             <p style={{ fontFamily: "'Jost', sans-serif", fontSize: "13px", fontWeight: 600, color: "#1A1208", margin: 0, textAlign: "center" }}>
               🚨 First Responders get <strong>15% off</strong> workplace lunch orders! Just mention it when ordering. Thank you for your service! ❤️
             </p>
-          )}
           <button onClick={() => setShowPromoBanner(false)} style={{ background: "none", border: "none", fontSize: "18px", cursor: "pointer", color: "#1A1208", marginLeft: "8px", lineHeight: 1, flexShrink: 0 }}>✕</button>
-        </div>
-      )}
-
-      {/* ── Promo Popup ── */}
-      {showPromoPopup && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(10,18,10,0.75)", zIndex: 200, display: "flex", alignItems: "center", justifyContent: "center", padding: "20px" }}>
-          <div style={{ background: "#FEFAF4", borderRadius: "24px", maxWidth: "480px", width: "100%", padding: "48px 40px", position: "relative", boxShadow: "0 24px 80px rgba(10,18,10,0.4)", textAlign: "center" }}>
-            <button onClick={() => setShowPromoPopup(false)} style={{ position: "absolute", top: "16px", right: "16px", background: "none", border: "none", fontSize: "22px", cursor: "pointer", color: "#6B5E4E" }}>✕</button>
-            <div style={{ fontSize: "52px", marginBottom: "16px" }}>🍪</div>
-            <div style={{ fontFamily: "'Jost', sans-serif", fontSize: "11px", fontWeight: 600, letterSpacing: "0.16em", textTransform: "uppercase", color: "#B5A48C", marginBottom: "8px" }}>Limited Time Offer</div>
-            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "32px", fontWeight: 600, color: "#1A1208", marginBottom: "12px", lineHeight: 1.2 }}>20% Off Your Cookie Order! 🎉</h2>
-            <p style={{ fontFamily: "'Jost', sans-serif", fontSize: "14px", color: "#6B5E4E", lineHeight: 1.7, marginBottom: "24px" }}>
-              <strong>Order over $20 and get 20% OFF!</strong> Mix & Match cookie packages to place your delicious cookie order. Keep some for yourself, give some as tasty gifts. Let's see how the cookie crumbles! 🍪 Enter the code below at checkout:
-            </p>
-            <div style={{ background: "linear-gradient(135deg, #C9A227 0%, #E8C547 100%)", borderRadius: "12px", padding: "16px 24px", marginBottom: "20px" }}>
-              <div style={{ fontFamily: "'Jost', sans-serif", fontSize: "11px", fontWeight: 600, letterSpacing: "0.16em", textTransform: "uppercase", color: "#1A1208", marginBottom: "4px" }}>Your Promo Code</div>
-              <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "28px", fontWeight: 700, color: "#1A1208", letterSpacing: "0.08em" }}>FALLCOOKIE</div>
-            </div>
-
-            {/* First Responder Promo */}
-            <div style={{ background: "linear-gradient(135deg, #0F1A0F 0%, #4A1B6B 100%)", borderRadius: "12px", padding: "16px 24px", marginBottom: "24px" }}>
-              <div style={{ fontSize: "24px", marginBottom: "6px" }}>🚨</div>
-              <div style={{ fontFamily: "'Jost', sans-serif", fontSize: "11px", fontWeight: 600, letterSpacing: "0.16em", textTransform: "uppercase", color: "#B5A48C", marginBottom: "4px" }}>First Responders</div>
-              <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "20px", fontWeight: 700, color: "#F5E4A0" }}>15% Off Workplace Lunch Orders!</div>
-              <div style={{ fontFamily: "'Jost', sans-serif", fontSize: "12px", color: "rgba(254,250,244,0.75)", marginTop: "6px" }}>Just mention it when ordering. Thank you for your service! ❤️</div>
-            </div>
-
-            <button onClick={() => { setShowPromoPopup(false); setActivePage("Get Cookies 🍪"); }}
-              style={{ background: "linear-gradient(135deg, #0F1A0F 0%, #4A1B6B 100%)", color: "#FEFAF4", border: "none", borderRadius: "100px", padding: "14px 32px", fontFamily: "'Jost', sans-serif", fontSize: "14px", fontWeight: 600, cursor: "pointer", width: "100%", marginBottom: "12px" }}>
-              🍪 Get Cookies Now
-            </button>
-            <button onClick={() => setShowPromoPopup(false)} style={{ background: "none", border: "none", fontFamily: "'Jost', sans-serif", fontSize: "13px", color: "#B5A48C", cursor: "pointer" }}>
-              Maybe later
-            </button>
-          </div>
         </div>
       )}
 
