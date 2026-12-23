@@ -695,7 +695,8 @@ export default function FlavorFuzionWebsite() {
   const [activePage, setActivePage]         = useState("Home");
   const [showPrivacy, setShowPrivacy]       = useState(false);
   const [showTerms, setShowTerms]           = useState(false);
-  const [showPromoBanner, setShowPromoBanner] = useState(true);
+  // New Year banner (FRESH15) hides itself automatically after January 31, 2027
+  const [showPromoBanner, setShowPromoBanner] = useState(() => new Date() < new Date("2027-02-01T00:00:00-05:00"));
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [installPrompt, setInstallPrompt] = useState(null);
@@ -1070,13 +1071,14 @@ export default function FlavorFuzionWebsite() {
         }
       `}</style>
 
-      {/* ── Promo Banner ── */}
+      {/* ── New Year Banner ── */}
       {showPromoBanner && (
-        <div style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 101, background: "linear-gradient(135deg, #C9A227 0%, #E8C547 100%)", padding: "10px 20px", display: "flex", alignItems: "center", justifyContent: "center", gap: "12px", transition: "all 0.5s ease" }}>
-            <p style={{ fontFamily: "'Jost', sans-serif", fontSize: "13px", fontWeight: 600, color: "#1A1208", margin: 0, textAlign: "center" }}>
-              🚨 First Responders get <strong>15% off</strong> workplace lunch orders! Just mention it when ordering. Thank you for your service! ❤️
-            </p>
-          <button onClick={() => setShowPromoBanner(false)} style={{ background: "none", border: "none", fontSize: "18px", cursor: "pointer", color: "#1A1208", marginLeft: "8px", lineHeight: 1, flexShrink: 0 }}>✕</button>
+        <div style={{ position: "fixed", top: 0, left: 0, right: 0, height: "42px", boxSizing: "border-box", zIndex: 101, background: "linear-gradient(135deg, #C9A227 0%, #E8C547 100%)", padding: "0 12px", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+          <button onClick={() => window.open("https://flavor-fuzion-app.vercel.app", "_blank")}
+            style={{ background: "none", border: "none", padding: 0, cursor: "pointer", fontFamily: "'Jost', sans-serif", fontSize: "clamp(12px, 3.2vw, 14px)", fontWeight: 600, lineHeight: 1.35, color: "#1A1208", textAlign: "center" }}>
+            Start the year off right! <strong>15% off</strong> your first meal prep order with code <span style={{ background: "#4A1B6B", color: "#F5E4A0", padding: "1px 9px", borderRadius: "100px", letterSpacing: "0.06em", whiteSpace: "nowrap" }}>FRESH15</span>
+          </button>
+          <button onClick={() => setShowPromoBanner(false)} aria-label="Close banner" style={{ background: "none", border: "none", fontSize: "18px", cursor: "pointer", color: "#1A1208", padding: "8px", lineHeight: 1, flexShrink: 0 }}>✕</button>
         </div>
       )}
 
